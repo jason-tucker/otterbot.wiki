@@ -26,7 +26,16 @@ Returns a business account with its owner and employee list.
 
 Used by: `/business` (via `MckenzieProvider.getBusinessRoster`)
 
-### GET /character-profiles/{characterId}/notes
+### GET /character-profiles/{characterId}/notes ⚠️ ENDPOINT UNKNOWN — RETURNS 404
+
+> **Status: blocked.** The bot probed `/character-profiles/{id}/notes`, `/notes/{id}`,
+> `/notes?profileId=`, `/character/{id}/notes`, `/profiles/{id}/notes`, and several
+> other patterns — all return 404. The correct path is unknown. As of commit
+> `7aa3f3a`, the bot logs the failure (`console.warn` with HTTP code + body) instead
+> of swallowing it silently. Tracked as Tucker Action issue otterbot#8.
+>
+> Once the correct path is known, update `getNotes()` in
+> `src/services/providers/MckenzieProvider.ts`.
 
 Returns an array of notes for a character.
 

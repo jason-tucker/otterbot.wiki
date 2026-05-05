@@ -12,6 +12,7 @@ All staff responses are ephemeral. Public info (OC, Caked, print reference) can 
 | `/artsize` | Art commission size reference. |
 | `/tcsheet` | Trading card sheet reference. |
 | `/help` | Dynamic command list based on your roles. Includes a select menu for section drill-down. |
+| `/report` | File a bug or feature request. Owner reviews via DM and (on approve) files a GitHub issue. |
 
 ## Staff (McKenzie staff role)
 
