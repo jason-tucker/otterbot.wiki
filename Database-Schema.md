@@ -84,3 +84,14 @@ Original Clothing item inventory.
 | `sortOrder` | Display order |
 | `url` | Product page URL |
 | `updatedByDiscordId` | Who last changed it |
+
+## lookup_sessions
+
+DB-backed `/lookup` sessions so Add Note / View Notes / Change Standing buttons keep working after the bot restarts.
+
+| Column | Description |
+|---|---|
+| `key` | Random hex session key — encoded into customIds as `action_name:{key}` |
+| `characterId`, `characterName` | The MKE character the session targets |
+| `businessId`, `targetDiscordId`, `rank` | Context needed to re-validate permissions on each click |
+| `expiresAt` | 24-hour TTL; expired rows are swept on insert |

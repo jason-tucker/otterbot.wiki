@@ -18,7 +18,7 @@ All staff responses are ephemeral. Public info (OC, Caked, print reference) can 
 
 | Command | Description |
 |---|---|
-| `/lookup` | Look up a Discord user's characters, standing, and notes. Buttons: Add Note, View Notes (API + local), Change Standing, Send to Channel. |
+| `/lookup` | Look up a Discord user's characters, standing, and notes. Character name in the embed header links to the MKE profile page. Standing is derived from the most recent Good/Bad marker. Buttons: Add Note, View Notes (API + local, filtered to Note/Good/Bad), Change Standing, Send to Channel. Sessions persist in the `lookup_sessions` table so buttons survive bot restarts. |
 | `/business` | Search a business roster by name. Staff of that business get a Lookup Employee button. |
 | Right-click → **Lookup** | Same as `/lookup` — faster shortcut. |
 
