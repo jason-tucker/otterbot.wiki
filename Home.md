@@ -8,6 +8,7 @@ Otterbot is a Discord staff management bot for multi-business roleplay communiti
 |---|---|
 | [Architecture](Architecture) | Services, providers, event flow |
 | [Commands](Commands) | All slash commands and who can use them |
+| [Auto-Ticket](Auto-Ticket) | Ticket Tool helper: automatic MKE character lookup + Account Made flow |
 | [Businesses](Businesses) | How businesses, roles, and permissions work |
 | [OC Stock System](OC-Stock-System) | Original Clothing stock management |
 | [McKenzie API](McKenzie-API) | Euphoric API integration details |
