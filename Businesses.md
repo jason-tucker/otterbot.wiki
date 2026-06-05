@@ -10,6 +10,8 @@
 | EXTRA Event Decor | `extra-event-decor` | Discord only | |
 | Caked Up | `caked-up` | Discord only | Has `/caked` command. |
 
+Discord-only businesses without a dedicated command (Backside, EXTRA) are reachable through the generic `/info` command. Managers on `/oc`, `/caked`, and `/info` can add custom **Link**/**Info** buttons (`business_buttons`) and override built-in card text (`business_messages`).
+
 ## Role mapping
 
 Businesses are linked to Discord roles via the `business_role_mappings` table. The seed script (`pnpm db:seed`) reads role names from Discord and maps them to the businesses configured in `src/config/businesses.config.ts`.

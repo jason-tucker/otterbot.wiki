@@ -44,8 +44,8 @@ Used by: **View Notes** button — markers are merged with local bot-added notes
 > `character-profiles/markers/...` action names and probing CSN-based
 > sub-resources. The earlier ID-based guesses (`/character-profiles/{id}/notes`,
 > `/notes/{id}`, etc.) all returned 404. Failures are logged with HTTP code +
-> body via `console.warn` so future regressions surface in `journalctl` instead
-> of being swallowed.
+> body via `console.warn` so future regressions surface in the container logs
+> (`docker logs otterbot-otterbot-1`) instead of being swallowed.
 
 ### POST /character-profiles/csn/{csn}/markers
 

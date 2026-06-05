@@ -2,13 +2,16 @@
 
 ## How it works
 
-Every push to `main` triggers GitHub Actions to:
-1. Install deps + compile TypeScript (on runner — never on VPS)
-2. Register slash commands in both guilds (production + dev)
-3. Build Docker image → push to `ghcr.io/jason-tucker/otterbot:latest`
-4. SSH into VPS → pull new image → `docker compose up -d`
-5. Verify container is running
-6. Send Discord webhook notification
+Two delivery paths keep the VPS current after a push to `main`:
+
+**CI** (`.github/workflows/deploy.yml`):
+1. Build the Docker image on a GitHub runner (the VPS can't compile TypeScript)
+2. Push `sha-<sha>` + `latest` to `ghcr.io/jason-tucker/otterbot`
+3. Register slash commands to both guilds by running the built image
+4. SSH into the VPS → `docker compose pull` → `docker compose up -d` → verify health
+5. Send a Discord webhook notification (success/failure)
+
+**Watchtower** independently polls GHCR (~30 s) and restarts the `otterbot` container when the `:latest` digest changes (label `com.centurylinklabs.watchtower.enable=true`). Either path alone keeps the VPS up to date.
 
 ## Required GitHub secrets
 
@@ -22,7 +25,7 @@ Every push to `main` triggers GitHub Actions to:
 | `DISCORD_BOT_TOKEN` | Bot token |
 | `DISCORD_CLIENT_ID` | Application ID |
 
-Note: `EUPHORIC_API_KEY` and `DATABASE_URL` are only needed on the VPS `.env`, not as GitHub secrets.
+Note: `EUPHORIC_API_KEY` and `DATABASE_URL` are only needed in the VPS `.env`, not as GitHub secrets — the command-registration step passes placeholders since the API isn't called there.
 
 ## VPS management
 
@@ -33,16 +36,21 @@ otterbot tail 50      # last 50 lines
 otterbot restart      # restart bot container
 otterbot update       # git pull + image pull + restart
 otterbot env          # edit .env and reload
-otterbot db:shell     # psql into postgres
+otterbot db:shell     # psql into postgres (no host port is exposed)
 ```
 
-## Re-seeding after DB wipe
+> After editing `.env`, run `docker compose up -d` (not `docker compose restart`) so the container re-reads the file.
+
+## Re-seeding after a DB wipe
+
+The DB has no host port; run seeds against the compose network (or `docker exec`). Example using the in-container DB URL:
 
 ```bash
-DATABASE_URL=postgresql://otterbot:pass@localhost:5433/otterbot pnpm db:seed
-DATABASE_URL=postgresql://otterbot:pass@localhost:5433/otterbot \
-  node_modules/.bin/tsx scripts/seedOcStock.ts
+docker compose exec otterbot node_modules/.bin/tsx scripts/seed.ts
+docker compose exec otterbot node_modules/.bin/tsx scripts/seedOcStock.ts
 ```
+
+For local non-Docker dev, point `DATABASE_URL` at your local Postgres and run `pnpm db:seed`.
 
 ## Guilds
 
